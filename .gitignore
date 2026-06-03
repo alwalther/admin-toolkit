@@ -1,0 +1,13 @@
+# Backup Logs
+backup_logs/
+*.log
+
+# Temporäre Dateien
+*~
+*.swp
+
+# Linux system files
+.DS_Store
+
+# Optional: lokale Testdaten
+test/

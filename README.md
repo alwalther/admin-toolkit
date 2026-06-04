@@ -1,35 +1,98 @@
-# 🛠️ Linux Admin Toolkit
+# 🧰 Admin Toolkit (Linux Bash Automation)
 
-Ein einfaches, aber erweiterbares Linux-Toolkit für Systemadministration und Backups.
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0-blue)
+![Linux](https://img.shields.io/badge/platform-linux-lightgrey)
 
-Dieses Projekt enthält Shell-Skripte zur Automatisierung typischer Admin-Aufgaben, insbesondere Dateisicherungen mit `rsync`.
+Ein kleines, aber leistungsfähiges Bash-Toolkit für Linux-Systemadministration.
 
----
-
-## 📦 Inhalt
-
-- `backup.sh` – rsync-basiertes Backup-Skript mit Logging, Prüfungen und optionalem Delete-Modus
+Es enthält Werkzeuge zur **Backup-Automatisierung** und **User-Systemanalyse**.
 
 ---
 
-## 🚀 Features
+# 📌 Features
 
-### backup.sh
+## 💾 backup.sh
 
-- 📁 Backup von Verzeichnissen mit `rsync`
-- 🧩 Optionaler Spiegelmodus (`-d`)
-- 🧪 Speicherplatzprüfung vor dem Backup
-- ⚠️ Validierung von SOURCE und TARGET
-- 🧠 verständliche Fehlermeldungen
-- 📝 Automatisches Logging mit Zeitstempel
-- 📂 Log-Rotation (älter als 30 Tage wird gelöscht)
-- 🔒 Schutz vor parallelen Backups (Lockfile)
+- Rsync-basiertes Backup-System
+- Optionaler Delete-Modus (`-d`)
+- Dry-Run Unterstützung
+- Validierung von Quelle & Ziel
+- Logging mit Zeitstempel
+- Automatische Log-Rotation (>30 Tage)
+- Lockfile-Schutz gegen Parallel-Backups
 
 ---
 
-## 🧾 Nutzung
+## 👤 usercheck.sh
 
-### Grundsyntax
+- Systemweite Benutzeranalyse
+- UID / GID / Gruppen
+- Home-Verzeichnis & Shell
+- sudo-Rechte-Erkennung
+- Unterscheidung System- vs. Normaluser
+- Logging pro Lauf
+- Log-Rotation (>30 Tage)
+
+---
+
+# ⚙️ Installation
 
 ```bash
-./backup.sh [-d] <SOURCE> <TARGET>
+git clone https://github.com/<dein-user>/admin-toolkit.git
+cd admin-toolkit
+chmod +x *.sh
+
+---
+
+# 🚀 Nutzung
+
+## 💾 Backup Tool
+./backup.sh /home/user /media/backup
+
+Mit Delete-Modus:
+./backup.sh -d /home/user /media/backup
+
+## 👤 User Check Tool
+./usercheck.sh
+
+📊 Beispielausgabe (usercheck.sh)
+
+========================================
+User Information
+========================================
+User:   unknown
+UID:    1000
+GID:    1000
+Groups: sudo users lpadmin ...
+Home:   /home/unknown
+Shell:  /bin/bash
+Sudo:   NEIN
+========================================
+
+---
+
+# 🧠 Ziel des Projekts
+
+Dieses Projekt dient als:
+
+Lernprojekt für Bash Scripting
+Einstieg in Linux Administration
+Beispiel für Automatisierung im Terminal
+Grundlage für zukünftige Admin-Tools
+
+## 📁 Projektstruktur
+admin-toolkit/
+- backup.sh
+- usercheck.sh
+- README.md
+- LICENSE
+- .gitignore
+- backup_logs/
+- usercheck_logs/
+
+---
+
+# 📜 Lizenz
+
+MIT License © 2026 <dein Name>

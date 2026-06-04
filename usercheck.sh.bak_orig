@@ -1,0 +1,98 @@
+#!/bin/bash
+
+# ============================================================
+# usercheck.sh – Linux User Information Tool
+# ============================================================
+#
+# Beschreibung:
+#   Dieses Skript prüft, ob ein Benutzer im System existiert
+#   und zeigt wichtige Informationen zu diesem Benutzer an.
+#
+# Nutzung:
+#   ./usercheck.sh <USERNAME>
+#
+# Beispiel:
+#   ./usercheck.sh root
+#
+# Funktionen:
+#   - Benutzerexistenz prüfen
+#   - Anzeige von UID, GID, Gruppen
+#   - Home-Verzeichnis anzeigen
+#   - Login-Shell anzeigen
+#   - Logging der Abfrage
+#
+# ============================================================
+
+# ----------------------------
+# Usage Check
+# ----------------------------
+
+if [[ -z "$1" ]]; then
+    echo "Usage: $0 <USERNAME>"
+    exit 1
+fi
+
+USER="$1"
+
+# ----------------------------
+# Log Setup
+# ----------------------------
+
+LOGDIR="./usercheck_logs"
+mkdir -p "$LOGDIR"
+
+TIMESTAMP=$(date '+%Y-%m-%d_%H-%M-%S')
+LOGFILE="$LOGDIR/usercheck_$TIMESTAMP.log"
+
+# ----------------------------
+# User prüfen
+# ----------------------------
+
+if ! id "$USER" &>/dev/null; then
+    echo "FEHLER: Benutzer '$USER' existiert nicht."
+    echo "$(date): ERROR - User $USER not found" >> "$LOGFILE"
+    exit 1
+fi
+
+# ----------------------------
+# User Informationen holen
+# ----------------------------
+
+UID_VAL=$(id -u "$USER")
+GID_VAL=$(id -g "$USER")
+GROUPS=$(id -nG "$USER")
+HOME_DIR=$(eval echo "~$USER")
+SHELL_BIN=$(getent passwd "$USER" | cut -d: -f7)
+
+# ----------------------------
+# Ausgabe
+# ----------------------------
+
+echo "========================================"
+echo "User Check Ergebnis"
+echo "========================================"
+echo "User:       $USER"
+echo "UID:        $UID_VAL"
+echo "GID:        $GID_VAL"
+echo "Groups:     $GROUPS"
+echo "Home:       $HOME_DIR"
+echo "Shell:      $SHELL_BIN"
+echo "========================================"
+
+# ----------------------------
+# Logging
+# ----------------------------
+
+{
+    echo "========================================"
+    echo "User Check: $USER"
+    echo "Date: $(date)"
+    echo "UID: $UID_VAL"
+    echo "GID: $GID_VAL"
+    echo "Groups: $GROUPS"
+    echo "Home: $HOME_DIR"
+    echo "Shell: $SHELL_BIN"
+    echo "========================================"
+} >> "$LOGFILE"
+
+echo "Log gespeichert in: $LOGFILE"

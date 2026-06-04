@@ -1,13 +1,27 @@
 # Backup Logs
 backup_logs/
+*_logs/
 *.log
 
 # Temporäre Dateien
+*.tmp
+
+# Linux / Editor Dateien
 *~
 *.swp
 
-# Linux system files
+# Thumbnails
+.thumbs/
+Thumbs.db
+
+# System
 .DS_Store
+
+# Bash history files (falls erzeugt)
+.bash_history
+
+# Backup files
+*~
 
 # Optional: lokale Testdaten
 test/

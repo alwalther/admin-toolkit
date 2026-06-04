@@ -81,10 +81,10 @@ fi
 echo $$ > "$LOCKFILE"
 
 # ----------------------------
-# LOGDIR Check
+# Logging Setup
 # ----------------------------
 
-SCRIPT_DIR="$(dirname "$0")"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 LOGDIR="$SCRIPT_DIR/backup_logs"
 if [[ ! -d "$LOGDIR" ]]; then
